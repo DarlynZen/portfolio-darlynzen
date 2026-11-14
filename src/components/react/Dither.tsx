@@ -333,7 +333,7 @@ export default function Dither({
     <Canvas
       className="h-full w-full"
       frameloop={paused ? 'never' : 'always'}
-      fallback={<div className="h-full w-full bg-midnight-black" />}
+      fallback={<div className="h-full w-full bg-paper" />}
       camera={{ position: [0, 0, 6] }}
       dpr={1}
       gl={{ antialias: false, preserveDrawingBuffer: false }}

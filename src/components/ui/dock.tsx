@@ -26,7 +26,7 @@ const DEFAULT_DISTANCE = 140
 const DEFAULT_DISABLEMAGNIFICATION = false
 
 const dockVariants =
-  "mx-auto flex h-14 w-max items-center justify-center gap-3 overflow-visible rounded-full border border-dusk-blue/65 bg-deep-navy/90 p-2 shadow-[0_0_10px_3px_rgb(210_98_255/0.05)] backdrop-blur-3xl"
+  "mx-auto flex h-14 w-max items-center justify-center gap-3 overflow-visible rounded-full border border-sky/65 bg-surface/90 p-2 shadow-sm backdrop-blur-3xl"
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(
   (
@@ -135,7 +135,7 @@ const DockIcon = ({
       ref={ref}
       style={{ width: scaleSize, height: scaleSize, padding }}
       className={cn(
-        "flex aspect-square shrink-0 cursor-pointer items-center justify-center rounded-full border border-dusk-blue/70 bg-midnight-black/45",
+        "flex aspect-square shrink-0 cursor-pointer items-center justify-center rounded-full border border-sky/70 bg-paper",
         disableMagnification && "hover:bg-muted-foreground transition-colors",
         className
       )}

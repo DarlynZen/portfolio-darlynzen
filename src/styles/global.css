@@ -7,28 +7,23 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
-/* Tailwind v4 theme: palette from DESIGN.md. */
-@theme {
+/* Warm paper with sky-blue surfaces and coral accents. */
+@theme static {
   --font-melodrame: 'Relationship of Melodrame', sans-serif;
   --font-noto-sans: 'Noto Sans', sans-serif;
   --font-outfit: 'Outfit', sans-serif;
   --font-dm-mono: 'DM Mono', monospace;
-  --color-midnight-black: #0F0217;
-  --color-deep-navy: #0B0211;
-  --color-dusk-blue: #44374A;
-  --color-persian-blue: #6A1791;
-  --color-cornflower-blue: #D262FF;
-  --color-icy-blue: #FFFFFF;
-  --color-cold-white: #FFFFFF;
-  --color-blue-gray: #B7B3B9;
-  --color-muted-blue-gray: #6F6774;
-  --color-light-blue-gray: #F0F0F0;
-  --color-folder-plum: #2D063A;
-  --color-folder-wine: #180321;
-  --color-folder-forest: #2D063A;
-  --color-folder-lavender: #D262FF;
-  --color-folder-rose: #D97757;
-  --color-folder-sage: #B7B3B9;
+  --color-paper: #F5F5F3;
+  --color-paper-warm: #FAF6EE;
+  --color-paper-blue: #E4EEF7;
+  --color-paper-rose: #F3DED3;
+  --color-surface: #FFFFFF;
+  --color-ink: #202020;
+  --color-ink-muted: #55514E;
+  --color-sky: #81AED9;
+  --color-sky-pale: #E6EFF7;
+  --color-coral: #FF8562;
+  --color-coral-ink: #A23E28;
   --ease-folder: cubic-bezier(0.23, 1, 0.32, 1);
   /* Keep all breakpoints in px so responsive variants sort consistently. */
   --breakpoint-*: initial;
@@ -41,30 +36,29 @@
 
 /* Semantic colors used by shared UI components. */
 @theme inline {
-  --color-background: var(--color-midnight-black);
-  --color-border: var(--color-dusk-blue);
+  --color-background: var(--color-paper);
+  --color-border: var(--color-sky);
 }
 
 :root {
-  color-scheme: dark;
-  --color-void-plum: #0F0217;
-  --color-eclipse-black: #0B0211;
-  --color-carbon-ink: #111111;
-  --color-lavender-mist: #44374A;
-  --color-ghost-violet: #4B4151;
-  --color-ash-wisp: #6F6774;
-  --color-silver-smoke: #B7B3B9;
-  --color-moonstone: #999999;
-  --color-paper-white: #FFFFFF;
-  --color-bone: #F7F6F5;
-  --color-frost: #F0F0F0;
-  --color-laser-violet: #D262FF;
-  --color-royal-plum: #6A1791;
-  --color-merlot-shadow: #2D063A;
-  --color-mulberry-deep: #180321;
-  --color-coral-spark: #D97757;
+  color-scheme: light;
 }
 
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgb(51 92 131 / 9%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(51 92 131 / 9%) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center top;
+}
+
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 20% 40%, rgb(106 61 43 / 10%) 0.45px, transparent 0.85px),
+    radial-gradient(circle at 65% 25%, rgb(255 255 255 / 45%) 0.5px, transparent 1px),
+    radial-gradient(circle at 45% 75%, rgb(106 61 43 / 7%) 0.4px, transparent 0.9px);
+  background-size: 5px 7px, 7px 11px, 11px 13px;
+}
 
 /* fonts */
 @font-face {

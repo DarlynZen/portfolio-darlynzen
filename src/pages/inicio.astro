@@ -1,25 +1,74 @@
 ---
 import InicioBackground from '../components/react/InicioBackground';
+import CircularText from '../components/react/CircularText';
 
 const base = import.meta.env.BASE_URL;
+const portraits = import.meta.glob<string>('../assets/retrato.{jpg,jpeg,png,webp,avif}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const portrait = Object.values(portraits)[0];
 ---
 
 <section
   id="inicio"
-  class="relative isolate grid min-h-dvh px-3 w-full min-w-0 box-border place-items-center overflow-hidden bg-midnight-black py-6 font-sans text-center text-cold-white selection:bg-dusk-blue selection:text-cold-white"
+  class="relative isolate grid min-h-[clamp(24rem,calc(100svh-8rem),52rem)] w-full min-w-0 box-border place-items-center overflow-hidden bg-paper-warm px-4 py-14 font-sans text-center text-ink selection:bg-sky-pale selection:text-ink md:min-h-[clamp(26rem,calc(100svh-12rem),52rem)]"
   aria-labelledby="inicio-title"
 >
-  <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+  <div class="hero-texture pointer-events-none absolute inset-0 z-0" aria-hidden="true">
     <InicioBackground client:only="react" />
   </div>
   <div class="relative z-10 mx-auto w-full min-w-0 max-w-4xl">
-    <h1 id="inicio-title" class="m-0 mb-6 font-melodrame text-4xl leading-tight font-normal text-balance sm:text-5xl lg:text-6xl">
-      Hola, soy Darlyn<svg class="ml-3 inline-block size-4 align-middle text-cornflower-blue sm:size-5 lg:ml-4 lg:size-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 2c1.25 6.75 3.25 8.75 10 10-6.75 1.25-8.75 3.25-10 10C10.75 15.25 8.75 13.25 2 12c6.75-1.25 8.75-3.25 10-10Z" fill="currentColor" /></svg>
-    </h1>
-    <p class="mx-auto my-0 max-w-lg font-outfit text-base leading-7 text-pretty text-blue-gray">
-        <a>Ingeniera de Sistemas rumbo a conseguir bachiller. Soy </a>
-        <a class="underline underline-offset-2">fullstack web,</a>
-        <a>siempre busco el uso del buen diseño y buenas prácticas en el <span class="whitespace-nowrap">código<img src={`${base}icons/code-line-duotone.svg`} alt="" aria-hidden="true" width="20" height="20" class="ml-1 inline-block size-5 align-middle invert opacity-80" /></span></a>
+    <div class="mb-6 flex items-center justify-center gap-3 sm:gap-5">
+      <h1 id="inicio-title" class="m-0 min-w-0 font-melodrame text-4xl leading-tight font-normal text-balance sm:text-5xl lg:text-6xl">
+        Hola, soy <span class="inline-block whitespace-nowrap"><span class="relative inline-block">Darlyn<svg class="pointer-events-none absolute inset-x-0 -bottom-[0.08em] h-[0.18em] w-full overflow-visible text-sky" viewBox="0 0 160 14" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path class="name-stroke" d="M3 11C41 5 88 2 157 6" pathLength="1" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span><svg class="ml-3 inline-block size-4 align-middle text-coral sm:size-5 lg:ml-4 lg:size-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 2c1.25 6.75 3.25 8.75 10 10-6.75 1.25-8.75 3.25-10 10C10.75 15.25 8.75 13.25 2 12c6.75-1.25 8.75-3.25 10-10Z" fill="currentColor" /></svg></span>
+      </h1>
+      <div class="relative grid size-25 shrink-0 place-items-center sm:size-32">
+        <CircularText text="OPEN TO WORK OR COLLABORATE ✦" />
+        <div class="grid size-16 place-items-center overflow-hidden rounded-full border-2 border-solid border-sky bg-sky-pale sm:size-22">
+          {portrait ? (
+            <img src={portrait} alt="Retrato de Darlyn" width="88" height="88" class="block size-full object-cover" />
+          ) : (
+            <span class="font-outfit text-xl font-medium text-ink-muted sm:text-2xl" aria-hidden="true">D</span>
+          )}
+        </div>
+      </div>
+    </div>
+    <p class="mx-auto my-0 max-w-lg font-outfit text-base leading-7 text-pretty text-ink-muted">
+      Desarrollo aplicaciones web full stack y cuido tanto el diseño de la interfaz como la calidad del <span class="whitespace-nowrap">código<img src={`${base}icons/code-line-duotone.svg`} alt="" aria-hidden="true" width="20" height="20" class="ml-1 inline-block size-5 align-middle opacity-80" /></span>.
     </p>
+    <a href={`${base}#proyectos`} class="mt-5 inline-flex min-h-11 items-center rounded-sm font-outfit text-sm font-medium text-coral-ink underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink">
+      Ver proyectos
+    </a>
   </div>
 </section>
+
+<style>
+  .hero-texture {
+    mask-image: radial-gradient(ellipse 75% 52% at 85% 73%, #000 14%, transparent 77%);
+  }
+
+  @media (min-width: 768px) {
+    .hero-texture {
+      mask-image: radial-gradient(ellipse 66% 80% at 84% 62%, #000 18%, transparent 77%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .name-stroke {
+      stroke-dasharray: 1;
+      animation: draw-name-stroke 700ms ease-out both;
+    }
+
+    :global(.terminal-intro-active) .name-stroke {
+      visibility: hidden;
+      animation: none;
+    }
+  }
+
+  @keyframes draw-name-stroke {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+</style>

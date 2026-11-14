@@ -21,13 +21,13 @@ import Footer from './footer.astro';
 		})();
 	</script>
 	<IntroTerminal client:load />
-	<ClickSpark client:load sparkSize={8} sparkRadius={15} sparkCount={7} duration={900} extraScale={0.9} sparkColor="#9151fc" />
+	<ClickSpark client:load sparkSize={8} sparkRadius={15} sparkCount={7} duration={900} extraScale={0.9} sparkColor="#FF8562" />
 	<div id="portfolio-content" class="min-h-full min-w-0 pb-24 outline-none" tabindex={-1}>
 	<Dock client:load />
 	<main class="min-w-0">
 		<Inicio />
-		<Experience />
 		<Proyectos />
+		<Experience />
 		<About />
 		<Contacto />
 	</main>

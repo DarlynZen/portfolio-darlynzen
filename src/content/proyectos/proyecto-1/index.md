@@ -2,7 +2,7 @@
 type: project
 title: Portafolio personal
 category: Desarrollo web
-description: Mi espacio personal para compartir proyectos y experiencia, con una identidad visual nocturna, una introducción de terminal y detalles interactivos.
+description: Reúne mis proyectos y experiencia. Diseñé la interfaz y desarrollé la introducción de terminal y las carpetas interactivas.
 order: 1
 draft: false
 technologies:

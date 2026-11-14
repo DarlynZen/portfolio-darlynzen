@@ -11,19 +11,7 @@ interface Props {
   tone?: 'blue' | 'violet' | 'ice';
 }
 const { title, category, description, number = 1, href, image, images = [] } = Astro.props;
-const accents = [
-  'bg-folder-lavender/15 text-folder-lavender',
-  'bg-folder-rose/15 text-folder-rose',
-  'bg-folder-sage/15 text-folder-sage',
-];
-const paletteIndex = (number - 1) % accents.length;
-const accent = accents[paletteIndex];
-const backs = ['text-folder-plum', 'text-folder-wine', 'text-folder-forest'];
-const fronts = [
-  'bg-folder-lavender/15 border-folder-lavender/30 hover:border-folder-lavender/50',
-  'bg-folder-rose/15 border-folder-rose/30 hover:border-folder-rose/50',
-  'bg-folder-sage/15 border-folder-sage/30 hover:border-folder-sage/50',
-];
+const accent = 'bg-sky-pale text-ink-muted';
 const previews = images.length ? images.slice(0, 3) : image ? [{ src: image, alt: `Vista previa de ${title}` }] : [];
 const positions = [
   'z-10 -translate-x-3/4 -rotate-6 group-data-open:-translate-y-12 group-data-open:-rotate-12',
@@ -35,7 +23,7 @@ const positions = [
 <project-folder class="block w-full min-w-0 max-w-96 font-outfit">
   <div data-folder-stage class="group relative isolate h-80 w-full">
     <!-- The back tab stays still while the preview sheets fan out. -->
-    <svg class:list={['absolute inset-x-0 bottom-0 h-64 w-full', backs[paletteIndex]]} viewBox="0 0 400 300" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+    <svg class="absolute inset-x-0 bottom-0 h-64 w-full text-sky" viewBox="0 0 400 300" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
       <path d="M0 26C0 12 12 0 26 0H108C124 0 132 10 134 25C136 40 145 48 163 48H374C388 48 400 60 400 74V274C400 288 388 300 374 300H26C12 300 0 288 0 274Z" />
     </svg>
     <span class:list={['absolute top-20 left-4 rounded-md px-2 py-1 font-dm-mono text-xs', accent]}>
@@ -44,7 +32,7 @@ const positions = [
 
     {[0, 1, 2].map((index) => (
       <div class:list={['pointer-events-none absolute top-28 left-1/2 h-44 w-2/3 transition-transform duration-200 ease-folder motion-reduce:transition-none', positions[index]]}>
-        <button type="button" data-folder-preview aria-pressed="false" aria-label={`Seleccionar ${previews[index]?.alt ?? `vista ${index + 1}`} de ${title}`} disabled class="block h-full w-full cursor-pointer overflow-hidden rounded-lg border border-solid border-white/20 bg-midnight-black p-0 shadow-lg transition-transform duration-200 ease-folder group-data-open:pointer-events-auto aria-pressed:-translate-y-6 aria-pressed:border-cold-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-icy-blue focus-visible:transition-none motion-reduce:transition-none">
+        <button type="button" data-folder-preview aria-pressed="false" aria-label={`Seleccionar ${previews[index]?.alt ?? `vista ${index + 1}`} de ${title}`} disabled class="block h-full w-full cursor-pointer overflow-hidden rounded-lg border border-solid border-sky bg-paper p-0 shadow-lg transition-transform duration-200 ease-folder group-data-open:pointer-events-auto aria-pressed:-translate-y-6 aria-pressed:border-coral-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-ink focus-visible:transition-none motion-reduce:transition-none">
         {previews[index] ? (
           <img src={previews[index].src} alt={previews[index].alt} loading="lazy" decoding="async" class="block h-full w-full object-cover" />
         ) : (
@@ -57,16 +45,15 @@ const positions = [
       </div>
     ))}
 
-    <button type="button" data-folder-toggle aria-expanded="false" aria-label={`Mostrar u ocultar las vistas previas de ${title}`} class:list={['absolute inset-x-0 bottom-0 z-40 flex h-36 box-border w-full cursor-pointer appearance-none flex-col justify-end gap-2 rounded-2xl border border-solid  p-4 text-left font-outfit shadow-lg backdrop-blur-lg transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cornflower-blue motion-reduce:transition-none', fronts[paletteIndex]]}>
+    <button type="button" data-folder-toggle aria-expanded="false" aria-label={`Mostrar u ocultar las vistas previas de ${title}`} class="absolute inset-x-0 bottom-0 z-40 flex h-36 box-border w-full cursor-pointer appearance-none flex-col justify-end gap-2 rounded-2xl border border-solid border-sky bg-surface/95 p-4 text-left font-outfit backdrop-blur-lg transition-colors duration-200 hover:border-coral-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink motion-reduce:transition-none">
       <span class:list={['w-fit rounded-md px-2 py-1 text-xs leading-4', accent]}>{category}</span>
-      <span class="flex w-full items-center justify-between gap-3 text-lg font-medium leading-6 text-cold-white">
+      <span class="flex w-full items-center justify-between gap-3 text-lg font-medium leading-6 text-ink">
         <span>{title}</span>
-        <svg class="size-4 shrink-0 text-cold-white/80 group-data-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 14 6-6 6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </span>
-      {description && <span class="line-clamp-2 text-sm font-light leading-5 text-cold-white/80">{description}</span>}
+      {description && <span class="line-clamp-2 text-sm font-light leading-5 text-ink-muted">{description}</span>}
     </button>
   </div>
-  {href && <a href={href} class="mt-2 inline-flex min-h-11 items-center rounded-sm text-sm text-icy-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cornflower-blue">Visitar proyecto</a>}
+  {href && <a href={href} class="mt-2 inline-flex min-h-11 items-center rounded-sm text-sm text-coral-ink underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink">Visitar proyecto</a>}
 </project-folder>
 
 <script>

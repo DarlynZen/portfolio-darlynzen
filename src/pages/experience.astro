@@ -21,19 +21,19 @@ const experiences = [
 
 <section
   id="experience"
-  class="relative box-border w-full scroll-mt-20 bg-midnight-black px-6 py-16 text-cold-white md:px-12 md:py-20"
+  class="relative box-border w-full scroll-mt-20 bg-paper px-6 py-16 text-ink md:px-12 md:py-20"
   aria-labelledby="experience-title"
 >
   <div class="mx-auto w-full max-w-4xl">
-    <h2 id="experience-title" class="m-0 mb-8 font-melodrame text-4xl font-normal leading-tight sm:text-5xl">
+    <h2 id="experience-title" class="m-0 mb-8 font-outfit text-2xl font-semibold leading-tight sm:text-3xl">
       Mi Experiencia
     </h2>
 
-    <div class="flex flex-col gap-5 font-outfit tracking-normal">
+    <div class="relative font-outfit tracking-normal before:pointer-events-none before:absolute before:top-5 before:bottom-5 before:left-4 before:w-px before:bg-sky/70 before:content-['']">
       {experiences.map((experience, index) => (
-        <details class="group" open={index === 0}>
-          <summary class="flex cursor-pointer list-none items-start gap-3 rounded-sm py-1 text-left marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cornflower-blue sm:gap-4">
-            <span class="flex size-8 shrink-0 items-center justify-center text-icy-blue" aria-hidden="true">
+        <details class="group relative border-0 border-b border-solid border-sky/45 py-4 first:pt-0 last:border-b-0 last:pb-0" open={index === 0}>
+          <summary class="flex cursor-pointer list-none items-start gap-3 rounded-sm py-1 text-left marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink sm:gap-4">
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-paper text-coral-ink" aria-hidden="true">
               <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 {experience.icon === 'code' && <><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></>}
                 {experience.icon === 'education' && <><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6M22 9v7" /></>}
@@ -43,19 +43,19 @@ const experiences = [
 
             <span class="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-start md:justify-between md:gap-6">
               <span class="min-w-0">
-                <span class="flex items-center gap-2 text-base font-medium leading-6 text-cold-white group-hover:text-icy-blue">
+                <span class="flex items-center gap-2 text-base font-medium leading-6 text-ink group-hover:text-coral-ink">
                   {experience.title}
-                  <svg class="size-4 shrink-0 text-cornflower-blue group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <svg class="size-4 shrink-0 text-coral-ink group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </span>
-                <span class="block text-sm font-light leading-5 text-blue-gray">{experience.subtitle}</span>
+                <span class="block text-sm font-light leading-5 text-ink-muted">{experience.subtitle}</span>
               </span>
-              <span class="shrink-0 text-sm leading-6 text-blue-gray md:text-right">{experience.period}</span>
+              <span class="shrink-0 text-sm leading-6 text-ink-muted md:text-right">{experience.period}</span>
             </span>
           </summary>
 
           <div class="mt-2 ml-11 sm:ml-12">
-            <p class="m-0 max-w-xl text-sm font-light leading-5 text-blue-gray"><span class="mr-1 text-cornflower-blue" aria-hidden="true">↳</span>{experience.description}</p>
-            {experience.tags.length > 0 && <ul class="m-0 mt-2 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-xs text-icy-blue" aria-label="Áreas de desarrollo">
+            <p class="m-0 max-w-xl text-sm font-light leading-5 text-ink-muted"><span class="mr-1 text-coral-ink" aria-hidden="true">↳</span>{experience.description}</p>
+            {experience.tags.length > 0 && <ul class="m-0 mt-2 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-xs text-coral-ink" aria-label="Áreas de desarrollo">
               {experience.tags.map((tag) => <li>{tag}</li>)}
             </ul>}
           </div>
