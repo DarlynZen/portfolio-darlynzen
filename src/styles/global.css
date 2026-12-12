@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Outfit:wght@300&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap');
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
 
 /* Utilities only: preserve the existing site's base styles. */
 @layer theme, base, components, utilities;
@@ -9,10 +9,14 @@
 
 /* Warm paper with sky-blue surfaces and coral accents. */
 @theme static {
-  --font-melodrame: 'Relationship of Melodrame', sans-serif;
-  --font-noto-sans: 'Noto Sans', sans-serif;
-  --font-outfit: 'Outfit', sans-serif;
-  --font-dm-mono: 'DM Mono', monospace;
+  --font-sans: 'Hanken Grotesk Variable', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+  /* Compatibility aliases used by existing components. */
+  --font-melodrame: 'Bricolage Grotesque Variable', sans-serif;
+  --font-noto-sans: 'Hanken Grotesk Variable', sans-serif;
+  --font-outfit: 'Hanken Grotesk Variable', sans-serif;
+  --font-dm-mono: 'JetBrains Mono Variable', monospace;
   --color-paper: #F5F5F3;
   --color-paper-warm: #FAF6EE;
   --color-paper-blue: #E4EEF7;
@@ -42,6 +46,14 @@
 
 :root {
   color-scheme: light;
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-body: 'Hanken Grotesk Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
 }
 
 .paper-grid {
@@ -60,11 +72,21 @@
   background-size: 5px 7px, 7px 11px, 11px 13px;
 }
 
-/* fonts */
-@font-face {
-  font-family: 'Relationship of Melodrame';
-  src: url('/portfolio-darlynzen/fonts/Relationship%20of%20m%C3%A9lodrame.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+/* Type system: Bricolage for display, Hanken for UI/body, JetBrains for data. */
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: var(--font-regular);
+  line-height: 1.6;
+  color: var(--color-ink);
 }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-bold);
+  letter-spacing: -0.03em;
+}
+
+button, input, select, textarea { font-family: var(--font-body); }
+button { font-weight: var(--font-semibold); }
+code, .mono { font-family: var(--font-mono); }

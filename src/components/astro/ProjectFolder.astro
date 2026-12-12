@@ -26,7 +26,7 @@ const positions = [
     <svg class="absolute inset-x-0 bottom-0 h-64 w-full text-sky" viewBox="0 0 400 300" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
       <path d="M0 26C0 12 12 0 26 0H108C124 0 132 10 134 25C136 40 145 48 163 48H374C388 48 400 60 400 74V274C400 288 388 300 374 300H26C12 300 0 288 0 274Z" />
     </svg>
-    <span class:list={['absolute top-20 left-4 rounded-md px-2 py-1 font-dm-mono text-xs', accent]}>
+      <span class:list={['absolute top-20 left-4 rounded-md px-2 py-1 font-dm-mono text-[11px]', accent]}>
       {String(number).padStart(2, '0')} <span aria-hidden="true">✦</span>
     </span>
 
@@ -46,14 +46,14 @@ const positions = [
     ))}
 
     <button type="button" data-folder-toggle aria-expanded="false" aria-label={`Mostrar u ocultar las vistas previas de ${title}`} class="absolute inset-x-0 bottom-0 z-40 flex h-36 box-border w-full cursor-pointer appearance-none flex-col justify-end gap-2 rounded-2xl border border-solid border-sky bg-surface/95 p-4 text-left font-outfit backdrop-blur-lg transition-colors duration-200 hover:border-coral-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink motion-reduce:transition-none">
-      <span class:list={['w-fit rounded-md px-2 py-1 text-xs leading-4', accent]}>{category}</span>
-      <span class="flex w-full items-center justify-between gap-3 text-lg font-medium leading-6 text-ink">
+      <span class:list={['w-fit rounded-md px-2 py-1 text-[11px] font-normal leading-4', accent]}>{category}</span>
+      <span class="flex w-full items-center justify-between gap-3 text-[17px] font-semibold leading-6 text-ink">
         <span>{title}</span>
       </span>
-      {description && <span class="line-clamp-2 text-sm font-light leading-5 text-ink-muted">{description}</span>}
+      {description && <span class="line-clamp-2 text-[13.5px] font-normal leading-5 text-ink-muted">{description}</span>}
     </button>
   </div>
-  {href && <a href={href} class="mt-2 inline-flex min-h-11 items-center rounded-sm text-sm text-coral-ink underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink">Visitar proyecto</a>}
+  {href && <a href={href} class="mt-2 inline-flex min-h-11 items-center rounded-sm font-outfit text-[11.5px] font-semibold text-coral-ink underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink">Visitar proyecto</a>}
 </project-folder>
 
 <script>

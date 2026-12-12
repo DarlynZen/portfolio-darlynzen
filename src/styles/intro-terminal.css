@@ -28,7 +28,7 @@ html.terminal-intro-active #terminal-intro { display: grid; }
   border: 1px solid var(--color-sky);
   border-radius: 12px;
   background: var(--color-surface);
-  font-family: 'DM Mono', monospace;
+  font-family: 'JetBrains Mono Variable', monospace;
 }
 .intro-identity {
   display: flex;
@@ -41,7 +41,7 @@ html.terminal-intro-active #terminal-intro { display: grid; }
 }
 .intro-brand-mark { color: var(--color-coral); font-size: 19px; line-height: 1; }
 .intro-identity > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex: 1; min-width: 0; }
-.intro-name { margin: 0; font: 500 14px/1.4 'DM Mono', monospace; letter-spacing: -.02em; }
+.intro-name { margin: 0; font: 500 14px/1.4 'JetBrains Mono Variable', monospace; letter-spacing: -.02em; }
 .intro-role { margin: 0; color: var(--color-ink-muted); font-size: 10px; line-height: 1.5; }
 
 /* This instance uses the branded header above in place of desktop window controls. */
@@ -49,7 +49,7 @@ html.terminal-intro-active #terminal-intro { display: grid; }
 .intro-terminal-window .terminal-titlebar { display: none; }
 .intro-terminal-window pre { margin: 0; padding: 18px 18px 8px; min-height: 194px; font: inherit; white-space: pre-wrap; }
 .intro-terminal-window code { font: inherit; gap: 4px; overflow-wrap: anywhere; }
-.intro-terminal-line { min-height: 1.6em; line-height: 1.6; font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.intro-terminal-line { min-height: 1.6em; line-height: 1.6; font-size: 13px; font-weight: 400; letter-spacing: 0; }
 .intro-command { color: var(--color-ink); margin-bottom: 6px; }
 .intro-command::before { content: '›'; display: inline-block; margin-right: 8px; color: var(--color-coral-ink); }
 .intro-output { color: var(--color-ink-muted); }
@@ -57,7 +57,7 @@ html.terminal-intro-active #terminal-intro { display: grid; }
 .intro-success { display: flex; align-items: flex-start; gap: 6px; margin-top: 7px; padding-top: 10px; border-top: 1px solid var(--color-sky); color: var(--color-coral-ink); }
 .intro-success span { min-width: 0; }
 .intro-success svg { flex-shrink: 0; margin-top: 1px; }
-.intro-static-text { color: var(--color-ink); line-height: 1.6; font-size: 12px; }
+.intro-static-text { color: var(--color-ink); line-height: 1.7; font-size: 15px; letter-spacing: -.005em; }
 .intro-footer { display: flex; justify-content: flex-end; padding: 0 10px 6px; font-size: 11px; }
 .intro-footer button { min-height: 36px; padding: 6px 8px; border: 0; border-radius: 4px; background: transparent; color: var(--color-ink-muted); font: inherit; cursor: pointer; text-underline-offset: 4px; transition: color 150ms ease; }
 .intro-footer button:focus-visible { outline: 2px solid var(--color-coral-ink); outline-offset: 1px; }

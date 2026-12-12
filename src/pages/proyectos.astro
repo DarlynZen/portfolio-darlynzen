@@ -14,8 +14,8 @@ const projects = entries
 
 <section id="proyectos" class="paper-grid box-border w-full scroll-mt-20 bg-paper-blue px-6 py-20 text-ink md:px-12 md:py-24" aria-labelledby="proyectos-title">
   <div class="mx-auto w-full max-w-4xl">
-    <h2 id="proyectos-title" class="m-0 mb-10 font-outfit text-2xl font-semibold leading-tight sm:mb-12 sm:text-3xl">{section.data.title}</h2>
-    {section.data.description && <p class="m-0 mb-8 max-w-2xl font-outfit text-base leading-7 text-ink-muted">{section.data.description}</p>}
+    <h2 id="proyectos-title" class="m-0 mb-10 font-melodrame text-3xl font-bold leading-tight tracking-[-0.03em] sm:mb-12">{section.data.title}</h2>
+    {section.data.description && <p class="m-0 mb-8 max-w-2xl font-outfit text-[14px] leading-[1.6] text-ink-muted">{section.data.description}</p>}
     <div class="grid grid-cols-1 items-start gap-6 md:grid-cols-2 md:gap-10">
       {projects.map((project, index) => <ProjectFolder
         title={project.title}
