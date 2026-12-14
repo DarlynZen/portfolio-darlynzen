@@ -26,7 +26,7 @@ const DEFAULT_DISTANCE = 140
 const DEFAULT_DISABLEMAGNIFICATION = false
 
 const dockVariants =
-  "mx-auto flex h-14 w-max items-center justify-center gap-3 overflow-visible rounded-full border border-sky/65 bg-surface/90 p-2 shadow-sm backdrop-blur-3xl"
+  "mx-auto flex h-12 w-max items-center justify-center gap-2 overflow-visible rounded-full border border-sky/45 bg-surface/85 p-1.5 backdrop-blur-2xl"
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(
   (

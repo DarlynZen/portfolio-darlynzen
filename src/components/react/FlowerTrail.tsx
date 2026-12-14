@@ -14,8 +14,10 @@ type Flower = {
   centerColor: string;
 };
 
-const COLORS = ['#c87552', '#7185a8', '#b85f4c', '#d3a15e', '#8b675d'];
-const CENTER_COLORS = ['#f0d28b', '#dca36b', '#e8c276', '#b9c3d0', '#e5b18d'];
+const LIGHT_COLORS = ['#032C7D', '#0841C9', '#1D97F1', '#FF8562', '#C4C7F2'];
+const LIGHT_CENTER_COLORS = ['#C4C7F2', '#F2C66D', '#FFB38D', '#F5F7FF'];
+const DARK_COLORS = ['#6EA8FF', '#9AB8FF', '#C6D3EE', '#4F78BE', '#8A9CC3'];
+const DARK_CENTER_COLORS = ['#F3F4F6', '#AEB9D8', '#D6DEF0', '#6EA8FF'];
 
 export default function FlowerTrail() {
   const [flowers, setFlowers] = useState<Flower[]>([]);
@@ -24,10 +26,8 @@ export default function FlowerTrail() {
   const timers = useRef<number[]>([]);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
     const handlePointerMove = (event: PointerEvent) => {
-      if (reducedMotion.matches || event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch') return;
 
       const distance = Math.hypot(
         event.clientX - lastPosition.current.x,
@@ -38,6 +38,9 @@ export default function FlowerTrail() {
       lastPosition.current = { x: event.clientX, y: event.clientY };
 
       // Cada aparición deja varias flores alrededor del puntero, no solo debajo de él.
+      const darkMode = document.documentElement.classList.contains('dark');
+      const colors = darkMode ? DARK_COLORS : LIGHT_COLORS;
+      const centerColors = darkMode ? DARK_CENTER_COLORS : LIGHT_CENTER_COLORS;
       const newFlowers = Array.from({ length: 5 }, (_, index) => {
         // Cinco ángulos distribuyen las flores alrededor de los 360° del puntero.
         const angle = (index * Math.PI * 2) / 5 + (Math.random() - 0.5) * 0.3;
@@ -53,8 +56,8 @@ export default function FlowerTrail() {
           driftY: Math.sin(angle) * (7 + Math.random() * 10) - 4,
           duration: 900 + Math.random() * 260,
           delay: Math.random() * 55,
-          color: COLORS[Math.floor(Math.random() * COLORS.length)],
-          centerColor: CENTER_COLORS[Math.floor(Math.random() * CENTER_COLORS.length)],
+          color: colors[Math.floor(Math.random() * colors.length)],
+          centerColor: centerColors[Math.floor(Math.random() * centerColors.length)],
         };
       });
 
@@ -121,7 +124,13 @@ export default function FlowerTrail() {
           76% { opacity: .12; transform: translate(calc(-50% + var(--flower-drift-x) * .88), calc(-50% + var(--flower-drift-y) * .88)) scale(.25) rotate(calc(var(--flower-rotation) - 14deg)); }
           100% { opacity: 0; transform: translate(calc(-50% + var(--flower-drift-x)), calc(-50% + var(--flower-drift-y))) scale(.01) rotate(calc(var(--flower-rotation) - 22deg)); }
         }
-        @media (prefers-reduced-motion: reduce) { .flower-trail-layer { display: none; } }
+        @media (prefers-reduced-motion: reduce) {
+          .flower-trail-flower {
+            opacity: .72;
+            transform: translate(-50%, -50%) scale(.85) rotate(var(--flower-rotation));
+            animation: none;
+          }
+        }
       `}</style>
     </div>
   );

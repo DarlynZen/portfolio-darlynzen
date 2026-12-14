@@ -1,0 +1,150 @@
+<div id="flower-trail-layer" class="flower-trail-layer" aria-hidden="true"></div>
+
+<script>
+  const layer = document.getElementById('flower-trail-layer');
+
+  if (layer) {
+    const lightColors = ['#032C7D', '#0841C9', '#1D97F1', '#FF8562', '#C4C7F2'];
+    const lightCenterColors = ['#C4C7F2', '#F2C66D', '#FFB38D', '#F5F7FF'];
+    const darkColors = ['#6EA8FF', '#9AB8FF', '#C6D3EE', '#4F78BE', '#8A9CC3'];
+    const darkCenterColors = ['#F3F4F6', '#AEB9D8', '#D6DEF0', '#6EA8FF'];
+    let lastPosition = { x: -Infinity, y: -Infinity, time: 0 };
+    let flowerCount = 0;
+
+    const randomItem = (items) => items[Math.floor(Math.random() * items.length)];
+
+    const spawnFlowers = (x, y) => {
+      const now = performance.now();
+      const distance = Math.hypot(x - lastPosition.x, y - lastPosition.y);
+
+      if (distance < 24 || (now - lastPosition.time < 10 && distance < 80)) return;
+      lastPosition = { x, y, time: now };
+
+      const darkMode = document.documentElement.classList.contains('dark');
+      const colors = darkMode ? darkColors : lightColors;
+      const centerColors = darkMode ? darkCenterColors : lightCenterColors;
+
+      for (let index = 0; index < 5; index += 1) {
+        const angle = (index * Math.PI * 2) / 5 + (Math.random() - 0.5) * 0.3;
+        const radius = 20 + Math.random() * 11;
+        const driftX = Math.cos(angle) * (7 + Math.random() * 10);
+        const driftY = Math.sin(angle) * (7 + Math.random() * 10) - 4;
+        const flower = document.createElement('span');
+
+        flower.className = 'flower-trail-flower';
+        flower.style.setProperty('--flower-x', `${x + Math.cos(angle) * radius}px`);
+        flower.style.setProperty('--flower-y', `${y + Math.sin(angle) * radius}px`);
+        flower.style.setProperty('--flower-size', `${2.4 + Math.random() * 1.8}px`);
+        flower.style.setProperty('--flower-rotation', `${Math.random() * 40 - 20}deg`);
+        flower.style.setProperty('--flower-drift-x', `${driftX}px`);
+        flower.style.setProperty('--flower-drift-y', `${driftY}px`);
+        flower.style.setProperty('--flower-mid-x', `${driftX * 0.55}px`);
+        flower.style.setProperty('--flower-mid-y', `${driftY * 0.55}px`);
+        flower.style.setProperty('--flower-duration', `${900 + Math.random() * 260}ms`);
+        flower.style.setProperty('--flower-delay', `${Math.random() * 55}ms`);
+        flower.style.setProperty('--flower-color', randomItem(colors));
+        flower.style.setProperty('--flower-center-color', randomItem(centerColors));
+
+        layer.appendChild(flower);
+        flowerCount += 1;
+      }
+
+      while (flowerCount > 50 && layer.firstElementChild) {
+        layer.firstElementChild.remove();
+        flowerCount -= 1;
+      }
+
+      window.setTimeout(() => {
+        const flowers = layer.querySelectorAll('.flower-trail-flower');
+        flowers.forEach((flower) => {
+          if (flower.getAnimations().every((animation) => animation.playState === 'finished')) {
+            flower.remove();
+            flowerCount = Math.max(0, flowerCount - 1);
+          }
+        });
+      }, 1450);
+    };
+
+    const handlePointerMove = (event) => {
+      if (event.pointerType === 'touch') return;
+      spawnFlowers(event.clientX, event.clientY);
+    };
+
+    const handleMouseMove = (event) => spawnFlowers(event.clientX, event.clientY);
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+  }
+</script>
+
+<style is:global>
+  .flower-trail-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .flower-trail-flower {
+    position: absolute;
+    top: var(--flower-y);
+    left: var(--flower-x);
+    width: var(--flower-size);
+    height: var(--flower-size);
+    border-radius: 50%;
+    background: var(--flower-color);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.15) rotate(var(--flower-rotation));
+    will-change: transform, opacity;
+    box-shadow:
+      calc(var(--flower-size) * .72) 0 0 var(--flower-color),
+      calc(var(--flower-size) * -.72) 0 0 var(--flower-color),
+      0 calc(var(--flower-size) * .72) 0 var(--flower-color),
+      0 calc(var(--flower-size) * -.72) 0 var(--flower-color);
+    animation: flower-trail-bloom var(--flower-duration) cubic-bezier(.22, 1, .36, 1) var(--flower-delay) forwards;
+  }
+
+  .flower-trail-flower::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 26%;
+    height: 26%;
+    border-radius: 50%;
+    background: var(--flower-center-color);
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes flower-trail-bloom {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.15) rotate(var(--flower-rotation));
+    }
+    16% {
+      opacity: .86;
+      transform: translate(-50%, -50%) scale(1.08) rotate(calc(var(--flower-rotation) + 8deg));
+    }
+    38% {
+      opacity: .78;
+      transform: translate(calc(-50% + var(--flower-mid-x)), calc(-50% + var(--flower-mid-y))) scale(.94) rotate(calc(var(--flower-rotation) + 2deg));
+    }
+    68% {
+      opacity: .36;
+      transform: translate(calc(-50% + var(--flower-drift-x)), calc(-50% + var(--flower-drift-y))) scale(.52) rotate(calc(var(--flower-rotation) - 8deg));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--flower-drift-x)), calc(-50% + var(--flower-drift-y))) scale(.01) rotate(calc(var(--flower-rotation) - 22deg));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flower-trail-flower {
+      opacity: .72;
+      transform: translate(-50%, -50%) scale(.85) rotate(var(--flower-rotation));
+      animation: none;
+    }
+  }
+</style>

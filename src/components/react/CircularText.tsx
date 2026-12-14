@@ -7,7 +7,7 @@ export default function CircularText({ text }: { text: string }) {
       <span className="sr-only">{text}</span>
       <span
         aria-hidden="true"
-        className="absolute inset-0 font-dm-mono text-[9px] font-medium leading-none text-ink motion-safe:animate-spin motion-safe:[animation-duration:24s] sm:text-[11px]"
+        className="absolute inset-0 font-dm-mono text-[11px] font-medium leading-none tracking-[0.11em] text-ink motion-safe:animate-spin motion-safe:[animation-duration:24s]"
       >
         {letters.map((letter, index) => (
           <span

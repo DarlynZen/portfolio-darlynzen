@@ -1,0 +1,159 @@
+---
+import briefcaseIcon from '../../assets/briefcase.svg';
+import codeIcon from '../../assets/code-outline.svg';
+import githubIcon from '../../assets/social-github-circular.svg';
+import homeIcon from '../../assets/home-outline.svg';
+import linkedinIcon from '../../assets/social-linkedin.svg';
+import mailIcon from '../../assets/mail.svg';
+
+const items = [
+  { href: '#inicio', label: 'Inicio', icon: homeIcon },
+  { href: '#proyectos', label: 'Proyectos', icon: codeIcon },
+  { href: '#experience', label: 'Experiencia', icon: briefcaseIcon },
+  { href: '#contacto', label: 'Contacto', icon: mailIcon },
+  { href: 'https://www.linkedin.com/in/darlyn-asmad-chia-0210bb2a3', label: 'LinkedIn', icon: linkedinIcon, external: true },
+  { href: 'https://github.com/DarlynZen', label: 'GitHub', icon: githubIcon, external: true },
+];
+---
+
+<nav class="site-dock" aria-label="Navegación principal">
+  <div class="site-dock-inner">
+    {items.map((item, index) => (
+      <Fragment>
+        {index === 4 && <span class="site-dock-divider" aria-hidden="true"></span>}
+        <a
+          href={item.href}
+          class:list={['site-dock-item', { 'is-active': index === 0 }]}
+          aria-label={item.label}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noreferrer' : undefined}
+        >
+          <span class="site-dock-button">
+            <img src={item.icon.src} alt="" class="dock-image" aria-hidden="true" />
+          </span>
+          <span class="site-dock-tooltip" role="tooltip">{item.label}</span>
+        </a>
+      </Fragment>
+    ))}
+  </div>
+</nav>
+
+<style>
+  .site-dock {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 16px;
+    z-index: 90;
+    display: flex;
+    justify-content: center;
+    padding-inline: 16px;
+    pointer-events: none;
+  }
+
+  .site-dock-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    max-width: 100%;
+    padding: 6px;
+    border: 1px solid color-mix(in srgb, var(--color-sky) 45%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+    box-shadow: 0 8px 24px rgb(2 13 47 / 10%);
+    backdrop-filter: blur(18px);
+    pointer-events: auto;
+  }
+
+  .site-dock-item {
+    position: relative;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+  }
+
+  .site-dock-button {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--color-sky) 70%, transparent);
+    border-radius: 50%;
+    background: var(--color-paper);
+    transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  .site-dock-item:hover .site-dock-button,
+  .site-dock-item:focus-visible .site-dock-button {
+    transform: translateY(-3px) scale(1.08);
+    border-color: var(--color-sky);
+    background: var(--color-sky-pale);
+    color: var(--color-ink);
+  }
+
+  .site-dock-item.is-active .site-dock-button {
+    border-color: var(--color-sky);
+    background: var(--color-sky-pale);
+  }
+
+  .site-dock-item:focus-visible { outline: none; }
+  .site-dock-item:focus-visible .site-dock-button { outline: 2px solid var(--color-coral-ink); outline-offset: 3px; }
+  .site-dock-button img { width: 24px; height: 24px; object-fit: contain; }
+
+  .site-dock-tooltip {
+    position: absolute;
+    bottom: calc(100% + 11px);
+    left: 50%;
+    padding: 7px 10px;
+    border: 1px solid color-mix(in srgb, var(--color-sky) 80%, transparent);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: 'Hanken Grotesk Variable', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 5px);
+    transition: opacity 160ms ease, transform 160ms ease;
+    white-space: nowrap;
+  }
+
+  .site-dock-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    border: 4px solid transparent;
+    border-top-color: var(--color-surface);
+    transform: translateX(-50%);
+  }
+
+  .site-dock-item:hover .site-dock-tooltip,
+  .site-dock-item:focus-visible .site-dock-tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .site-dock-divider {
+    width: 1px;
+    height: 24px;
+    margin-inline: 2px;
+    background: color-mix(in srgb, var(--color-sky) 45%, transparent);
+  }
+
+  @media (max-width: 520px) {
+    .site-dock { bottom: 10px; padding-inline: 8px; }
+    .site-dock-inner { gap: 4px; padding: 5px; }
+    .site-dock-item, .site-dock-button { width: 38px; height: 38px; }
+    .site-dock-button img { width: 21px; height: 21px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-dock-button, .site-dock-tooltip { transition: none; }
+  }
+</style>

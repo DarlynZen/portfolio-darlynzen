@@ -22,7 +22,7 @@ function DockLink({ href, label, children, active = false, external = false }: {
 			<a href={href} aria-label={label} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} className={`grid size-full place-items-center text-ink-muted transition-colors duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-coral-ink motion-reduce:transition-none ${active ? 'text-ink' : ''}`}>
 				{children}
 			</a>
-			<span className="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full border border-sky/80 bg-surface px-4 py-2 font-outfit text-sm font-medium leading-none text-ink opacity-0 shadow-lg transition duration-200 after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-surface group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:transition-none">{label}</span>
+			<span className="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full border border-sky/80 bg-surface px-4 py-2 font-outfit text-[11.5px] font-semibold leading-none text-ink opacity-0 shadow-lg transition duration-200 after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-surface group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:transition-none">{label}</span>
 		</div>
 	);
 }
@@ -32,9 +32,9 @@ export default function Dock() {
 		<DockIcon key={item.href} className={index === 0 ? 'border-sky bg-sky-pale' : undefined}>
 			<DockLink href={item.href} label={item.label} active={index === 0} external={'external' in item && item.external}>
 				{typeof item.icon === 'string' ? (
-					<img src={item.icon} alt="" className="size-7 object-contain opacity-75 brightness-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true" />
+					<img src={item.icon} alt="" className="dock-image size-6 object-contain opacity-75 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true" />
 				) : (
-					<svg viewBox="0 0 24 24" className="size-7" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8">
+						<svg viewBox="0 0 24 24" className="size-6" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8">
 						{item.icon}
 					</svg>
 				)}
@@ -44,9 +44,9 @@ export default function Dock() {
 
 	return (
 		<nav className="pointer-events-none fixed inset-x-0 bottom-4 z-30" aria-label="Navegación principal">
-			<DockContainer iconSize={32} iconMagnification={48} iconDistance={100} className="pointer-events-auto relative">
+			<DockContainer iconSize={28} iconMagnification={40} iconDistance={88} className="pointer-events-auto relative">
 				{items.slice(0, 4).map(renderItem)}
-				<span className="mx-1 h-8 w-px shrink-0 bg-sky/70" aria-hidden="true" />
+				<span className="mx-0.5 h-6 w-px shrink-0 bg-sky/45" aria-hidden="true" />
 				{items.slice(4).map(renderItem)}
 			</DockContainer>
 			</nav>

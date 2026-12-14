@@ -1,74 +1,56 @@
 ---
-import InicioBackground from '../components/react/InicioBackground';
-import CircularText from '../components/react/CircularText';
+import profileImage from '../assets/images/MyPerfil.png';
+import SplitText from '../components/react/SplitText';
 
 const base = import.meta.env.BASE_URL;
-const portraits = import.meta.glob<string>('../assets/retrato.{jpg,jpeg,png,webp,avif}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
-const portrait = Object.values(portraits)[0];
 ---
 
 <section
   id="inicio"
-  class="relative isolate grid min-h-[clamp(24rem,calc(100svh-8rem),52rem)] w-full min-w-0 box-border place-items-center overflow-hidden bg-paper-warm px-4 py-14 font-sans text-center text-ink selection:bg-sky-pale selection:text-ink md:min-h-[clamp(26rem,calc(100svh-12rem),52rem)]"
+  class="relative isolate grid min-h-[clamp(24rem,calc(100svh-8rem),52rem)] w-full min-w-0 box-border place-items-center overflow-hidden bg-transparent px-4 py-14 font-sans text-left text-ink selection:bg-sky-pale selection:text-ink md:min-h-[clamp(26rem,calc(100svh-12rem),52rem)]"
   aria-labelledby="inicio-title"
 >
-  <div class="hero-texture pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-    <InicioBackground client:only="react" />
-  </div>
   <div class="relative z-10 mx-auto w-full min-w-0 max-w-4xl">
-    <div class="mb-6 flex items-center justify-center gap-3 sm:gap-5">
-      <h1 id="inicio-title" class="m-0 min-w-0 font-melodrame text-[24px] leading-tight font-semibold tracking-[-0.03em] text-balance">
-        Hola, soy <span class="inline-block whitespace-nowrap"><span class="relative inline-block">Darlyn<svg class="pointer-events-none absolute inset-x-0 -bottom-[0.08em] h-[0.18em] w-full overflow-visible text-sky" viewBox="0 0 160 14" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path class="name-stroke" d="M3 11C41 5 88 2 157 6" pathLength="1" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span><svg class="ml-3 inline-block size-4 align-middle text-coral sm:size-5 lg:ml-4 lg:size-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 2c1.25 6.75 3.25 8.75 10 10-6.75 1.25-8.75 3.25-10 10C10.75 15.25 8.75 13.25 2 12c6.75-1.25 8.75-3.25 10-10Z" fill="currentColor" /></svg></span>
-      </h1>
-      <div class="relative grid size-25 shrink-0 place-items-center sm:size-32">
-        <CircularText text="OPEN TO WORK OR COLLABORATE ✦" />
+    <div class="mb-6 flex flex-col items-start gap-4">
+      <div class="relative grid size-16 shrink-0 place-items-center sm:size-22">
         <div class="grid size-16 place-items-center overflow-hidden rounded-full border-2 border-solid border-sky bg-sky-pale sm:size-22">
-          {portrait ? (
-            <img src={portrait} alt="Retrato de Darlyn" width="88" height="88" class="block size-full object-cover" />
-          ) : (
-            <span class="font-outfit text-xl font-medium text-ink-muted sm:text-2xl" aria-hidden="true">D</span>
-          )}
+          <img src={profileImage.src} alt="Retrato de Darlyn" width={profileImage.width} height={profileImage.height} class="block size-full object-cover" />
         </div>
       </div>
+      <SplitText
+        client:load
+        id="inicio-title"
+        tag="h1"
+        text="Hola, soy Darlyn"
+        className="m-0 min-w-0 font-melodrame text-[24px] leading-[1.1] font-semibold tracking-[-0.03em] text-balance"
+        effect="rise"
+        splitType="chars"
+        delay={50}
+        duration={1.25}
+        staggerFrom="start"
+        trigger="view"
+        hoverEffect="lift"
+        mask={false}
+        threshold={0.1}
+        rootMargin="-100px"
+        textAlign="left"
+      />
     </div>
-    <p class="mx-auto my-0 max-w-lg font-outfit text-[15px] leading-[1.7] tracking-[-0.005em] text-pretty text-ink-muted">
-      Desarrollo aplicaciones web full stack y cuido tanto el diseño de la interfaz como la calidad del <span class="whitespace-nowrap">código<img src={`${base}icons/code-line-duotone.svg`} alt="" aria-hidden="true" width="20" height="20" class="ml-1 inline-block size-5 align-middle opacity-80" /></span>.
+    <p class="mx-0 my-0 max-w-lg font-outfit text-[15px] leading-[1.7] tracking-[-0.005em] text-pretty text-ink-muted">
+      Desarrollo aplicaciones web y de escritorio cuidando tanto el diseño de la interfaz como la calidad del <span class="whitespace-nowrap">código<img src={`${base}icons/code-line-duotone.svg`} alt="" aria-hidden="true" width="20" height="20" class="ml-1 inline-block size-5 align-middle opacity-80" /></span>.
     </p>
-    <a href={`${base}#proyectos`} class="mt-5 inline-flex min-h-11 items-center rounded-sm font-outfit text-[11.5px] font-semibold text-coral-ink underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink">
-      Ver proyectos
-    </a>
+    <div class="mt-5 flex flex-wrap items-center justify-start gap-2.5">
+      <a href={`${base}#proyectos`} class="inline-flex h-8 items-center rounded-[8px] border border-ink bg-ink px-3.5 font-outfit text-[11px] font-semibold leading-none text-paper-warm no-underline transition-colors hover:border-coral-ink hover:bg-coral-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink motion-reduce:transition-none">
+        Ver proyectos
+      </a>
+      <a href={`${base}cv/CV%20-%20AsmadChiaJenifer.pdf`} download="CV - AsmadChiaJenifer.pdf" class="inline-flex h-8 items-center rounded-[8px] border border-sky/70 bg-surface px-3.5 font-outfit text-[11px] font-semibold leading-none text-coral-ink no-underline transition-colors hover:border-sky hover:bg-sky-pale hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink motion-reduce:transition-none">
+        Descargar CV
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="ml-1.5 size-3.5 shrink-0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 21h14" />
+        </svg>
+      </a>
+    </div>
   </div>
 </section>
-
-<style>
-  .hero-texture {
-    mask-image: radial-gradient(ellipse 75% 52% at 85% 73%, #000 14%, transparent 77%);
-  }
-
-  @media (min-width: 768px) {
-    .hero-texture {
-      mask-image: radial-gradient(ellipse 66% 80% at 84% 62%, #000 18%, transparent 77%);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .name-stroke {
-      stroke-dasharray: 1;
-      animation: draw-name-stroke 700ms ease-out both;
-    }
-
-    :global(.terminal-intro-active) .name-stroke {
-      visibility: hidden;
-      animation: none;
-    }
-  }
-
-  @keyframes draw-name-stroke {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: 0; }
-  }
-</style>

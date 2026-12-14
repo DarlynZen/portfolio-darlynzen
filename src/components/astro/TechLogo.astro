@@ -1,0 +1,148 @@
+---
+import astroLogo from '../../assets/devicon--astro.svg';
+import dotnetLogo from '../../assets/dotnet.svg';
+import javaLogo from '../../assets/devicon--java.svg';
+import githubLogo from '../../assets/social-github-circular.svg';
+import javascriptLogo from '../../assets/javascript.svg';
+import laravelLogo from '../../assets/laravel.svg';
+import markdownLogo from '../../assets/markdown.svg';
+import phpLogo from '../../assets/php.svg';
+import reactLogo from '../../assets/react.svg';
+import sqliteLogo from '../../assets/sqlite.svg';
+
+const { kind, label } = Astro.props;
+---
+
+<span class:list={['tech-logo', `tech-logo-${kind}`]} aria-label={label} role="img">
+  {kind === 'astro' && <img src={astroLogo.src} alt="" class="tech-logo-asset tech-logo-astro-mark" />}
+  {kind === 'react' && <img src={reactLogo.src} alt="" class="tech-logo-asset tech-logo-react-mark" />}
+  {kind === 'typescript' && (
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="tech-logo-vector tech-logo-typescript-mark">
+      <rect x="1" y="1" width="22" height="22" rx="1.1" fill="currentColor" />
+      <text x="3.4" y="16.8" fill="#ffffff" font-family="Arial, sans-serif" font-size="9.3" font-weight="700">TS</text>
+    </svg>
+  )}
+  {kind === 'javascript' && <img src={javascriptLogo.src} alt="" class="tech-logo-asset tech-logo-javascript-mark" />}
+  {kind === 'tailwind' && (
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="tech-logo-vector tech-logo-tailwind-mark">
+      <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8Zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C7.666 17.818 9.027 19.2 12.001 19.2c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12Z" fill="currentColor" />
+    </svg>
+  )}
+  {kind === 'angular' && (
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="tech-logo-vector tech-logo-angular-mark">
+      <path d="m12 1.25 9.25 3.28-1.41 12.19L12 22.75l-7.84-6.03L2.75 4.53 12 1.25Zm0 2.02L5 5.74l1.06 9.83L12 20.32l5.94-4.75L19 5.74 12 3.27Zm0 2.02 5.12 11.55h-1.9l-1.09-2.75H9.84l-1.08 2.75h-1.9L12 5.29Zm0 3.38-1.43 3.75h2.86L12 8.67Z" fill="currentColor" />
+    </svg>
+  )}
+  {kind === 'css' && <span class="tech-logo-letter tech-logo-css-mark">CSS</span>}
+  {kind === 'motion' && <span class="tech-logo-motion">M</span>}
+  {kind === 'three' && (
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <ellipse cx="24" cy="24" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(60 24 24)" />
+      <ellipse cx="24" cy="24" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(120 24 24)" />
+      <circle cx="24" cy="24" r="3" fill="currentColor" />
+    </svg>
+  )}
+  {kind === 'node' && <span class="tech-logo-letter">JS</span>}
+  {kind === 'php' && <img src={phpLogo.src} alt="" class="tech-logo-asset tech-logo-php-mark" />}
+  {kind === 'java' && <img src={javaLogo.src} alt="" class="tech-logo-asset tech-logo-java-mark" />}
+  {kind === 'dotnet' && <img src={dotnetLogo.src} alt="" class="tech-logo-asset tech-logo-dotnet-mark" />}
+  {kind === 'laravel' && <img src={laravelLogo.src} alt="" class="tech-logo-asset tech-logo-laravel-mark" />}
+  {kind === 'sqlite' && <img src={sqliteLogo.src} alt="" class="tech-logo-asset tech-logo-sqlite-mark" />}
+  {kind === 'git' && (
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 9v11m0 0c-6.6 0-12 1.8-12 7v8m12-15c6.6 0 12 1.8 12 7v8M24 27v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="24" cy="9" r="4" fill="currentColor" />
+      <circle cx="12" cy="35" r="4" fill="currentColor" />
+      <circle cx="36" cy="35" r="4" fill="currentColor" />
+      <circle cx="24" cy="39" r="4" fill="currentColor" />
+    </svg>
+  )}
+  {kind === 'github' && <img src={githubLogo.src} alt="" class="tech-logo-github-mark" />}
+  {kind === 'markdown' && <img src={markdownLogo.src} alt="" class="tech-logo-asset tech-logo-markdown-mark" />}
+</span>
+
+<style>
+  .tech-logo {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    color: var(--color-ink);
+  }
+
+  .tech-logo svg,
+  .tech-logo img {
+    display: block;
+    width: 34px;
+    height: 34px;
+  }
+
+  .tech-logo-asset { object-fit: contain; }
+
+  .tech-logo-react-mark {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .tech-logo-astro-mark {
+    width: 35px !important;
+    height: 35px !important;
+    object-fit: contain;
+    object-position: left;
+    filter: saturate(.95);
+  }
+
+  .tech-logo-typescript-mark { color: #3178c6; }
+  .tech-logo-tailwind-mark { color: #06b6d4; }
+  .tech-logo-angular-mark { color: #dd0031; }
+
+  .tech-logo-vector {
+    width: 34px;
+    height: 34px;
+    display: block;
+  }
+
+  .tech-logo-github-mark {
+    width: 32px !important;
+    height: 32px !important;
+    filter: var(--tech-github-filter, none);
+  }
+
+  .tech-logo-react { color: #149eca; }
+  .tech-logo-typescript { color: #3178c6; }
+  .tech-logo-javascript { color: #d6a900; }
+  .tech-logo-tailwind { color: #06b6d4; }
+  .tech-logo-css { color: #2965f1; }
+  .tech-logo-motion { color: #8b5cf6; }
+  .tech-logo-three { color: #52617e; }
+  .tech-logo-node { color: #5fa04e; }
+  .tech-logo-git { color: #f05032; }
+  .tech-logo-github { color: var(--color-ink); }
+
+  .tech-logo-letter {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 4px;
+    background: var(--tech-logo-color, currentColor);
+    color: var(--color-surface);
+    font-family: 'Hanken Grotesk Variable', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+  }
+
+  .tech-logo-css-mark {
+    background: #2965f1;
+    color: #ffffff;
+  }
+  .tech-logo-javascript .tech-logo-letter { color: #111827; }
+  .tech-logo-node .tech-logo-letter { border: 2px solid currentColor; border-radius: 50%; background: transparent; color: currentColor; font-size: 11px; }
+  .tech-logo-motion .tech-logo-motion { font-family: 'Bricolage Grotesque Variable', sans-serif; font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -0.13em; }
+
+  :global(html.dark) .tech-logo-astro-mark { filter: invert(1) saturate(.95); }
+  :global(html.dark) .tech-logo-github-mark { filter: invert(1); }
+  :global(html.dark) .tech-logo-markdown-mark { filter: invert(1) brightness(.9); }
+</style>

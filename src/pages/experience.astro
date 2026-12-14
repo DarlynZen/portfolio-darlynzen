@@ -1,49 +1,45 @@
 ---
+import solSecurityLogo from '../assets/images/LogoSolSecurity.jpg';
+
+const tagStyles: Record<string, string> = {
+  Frontend: 'experience-badge experience-badge-frontend',
+  Backend: 'experience-badge experience-badge-backend',
+  UI: 'experience-badge experience-badge-ui',
+};
+
 const experiences = [
   {
-    title: 'Desarrollo fullstack web',
-    subtitle: 'Frontend, backend y diseño de interfaces',
+    title: 'Desarrolladora Web y Desktop',
+    subtitle: 'Sol Security',
     period: 'Diciembre 2025 - Presente',
     description: 'Diseño y construyo interfaces web cuidando tanto la experiencia de quien las usa como la calidad del código que las sostiene.',
-    icon: 'code',
+    logo: solSecurityLogo,
     tags: ['Frontend', 'Backend', 'UI'],
-  },
-  {
-    title: 'Ingeniería de sistemas',
-    subtitle: 'Formación académica',
-    period: 'En formación',
-    description: 'Fortalezco mis bases en arquitectura, lógica y buenas prácticas para convertir problemas reales en soluciones mantenibles.',
-    icon: 'education',
-    tags: [],
   },
 ];
 ---
 
 <section
   id="experience"
-  class="relative box-border w-full scroll-mt-20 bg-paper px-6 py-16 text-ink md:px-12 md:py-20"
+  class="relative box-border w-full scroll-mt-20 bg-transparent px-6 py-16 text-ink md:px-12 md:py-20"
   aria-labelledby="experience-title"
 >
   <div class="mx-auto w-full max-w-4xl">
-    <h2 id="experience-title" class="m-0 mb-8 font-melodrame text-3xl font-bold leading-tight tracking-[-0.03em]">
+    <h2 id="experience-title" class="m-0 mb-8 font-melodrame text-[30px] font-bold leading-[1.1] tracking-[-0.03em]">
       Mi Experiencia
     </h2>
 
-    <div class="relative font-outfit tracking-normal before:pointer-events-none before:absolute before:top-5 before:bottom-5 before:left-4 before:w-px before:bg-sky/70 before:content-['']">
+    <div class="relative font-outfit tracking-normal">
       {experiences.map((experience, index) => (
-        <details class="group relative border-0 border-b border-solid border-sky/45 py-4 first:pt-0 last:border-b-0 last:pb-0" open={index === 0}>
+        <details class="group relative py-4 first:pt-0 last:pb-0" open={index === 0}>
           <summary class="flex cursor-pointer list-none items-start gap-3 rounded-sm py-1 text-left marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink sm:gap-4">
-            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-paper text-coral-ink" aria-hidden="true">
-              <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                {experience.icon === 'code' && <><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></>}
-                {experience.icon === 'education' && <><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6M22 9v7" /></>}
-                {experience.icon === 'book' && <><path d="M12 5v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V4Z" /></>}
-              </svg>
+            <span class="mt-1 flex size-8 shrink-0 overflow-hidden rounded-full border-2 border-solid border-sky bg-paper">
+              <img src={experience.logo.src} alt="Logo de Sol Security" width={experience.logo.width} height={experience.logo.height} class="block size-full object-cover" />
             </span>
 
             <span class="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-start md:justify-between md:gap-6">
               <span class="min-w-0">
-                <span class="flex items-center gap-2 text-[17px] font-semibold leading-6 text-ink group-hover:text-coral-ink">
+                <span class="flex items-center gap-2 text-[17px] font-semibold leading-[1.5] text-ink group-hover:text-coral-ink">
                   {experience.title}
                   <svg class="size-4 shrink-0 text-coral-ink group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </span>
@@ -55,8 +51,8 @@ const experiences = [
 
           <div class="mt-2 ml-11 sm:ml-12">
             <p class="m-0 max-w-xl text-[14px] font-normal leading-[1.6] text-ink-muted"><span class="mr-1 text-coral-ink" aria-hidden="true">↳</span>{experience.description}</p>
-            {experience.tags.length > 0 && <ul class="m-0 mt-2 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 font-outfit text-[11px] font-normal text-coral-ink" aria-label="Áreas de desarrollo">
-              {experience.tags.map((tag) => <li>{tag}</li>)}
+            {experience.tags.length > 0 && <ul class="m-0 mt-3 flex list-none flex-wrap gap-2 p-0 font-outfit text-[11px] font-normal" aria-label="Áreas de desarrollo">
+              {experience.tags.map((tag) => <li class:list={['rounded-full px-2.5 py-1 leading-none', tagStyles[tag] ?? 'experience-badge experience-badge-default']}>{tag}</li>)}
             </ul>}
           </div>
         </details>

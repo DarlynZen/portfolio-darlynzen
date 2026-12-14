@@ -1,0 +1,257 @@
+---
+import TechLogo from '../components/astro/TechLogo.astro';
+
+const groups = [
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    color: '#2F80ED',
+    technologies: [
+      { name: 'Astro', kind: 'astro' },
+      { name: 'React', kind: 'react' },
+      { name: 'Angular', kind: 'angular' },
+      { name: 'TypeScript', kind: 'typescript' },
+    ],
+  },
+  {
+    id: 'ui-interaccion',
+    title: 'UI e interacción',
+    color: '#8B5CF6',
+    technologies: [
+      { name: 'Tailwind CSS', kind: 'tailwind' },
+      { name: 'CSS', kind: 'css' },
+      { name: 'Motion', kind: 'motion' },
+      { name: 'Three.js', kind: 'three' },
+    ],
+  },
+  {
+    id: 'lenguajes-runtime',
+    title: 'Lenguajes y runtime',
+    color: '#16A34A',
+    technologies: [
+      { name: 'JavaScript', kind: 'javascript' },
+      { name: 'Node.js', kind: 'node' },
+      { name: 'PHP', kind: 'php' },
+      { name: 'Java', kind: 'java' },
+    ],
+  },
+  {
+    id: 'backend-datos',
+    title: 'Backend y datos',
+    color: '#0F766E',
+    technologies: [
+      { name: '.NET', kind: 'dotnet' },
+      { name: 'Laravel', kind: 'laravel' },
+      { name: 'SQLite', kind: 'sqlite' },
+    ],
+  },
+  {
+    id: 'herramientas',
+    title: 'Herramientas',
+    color: '#F97316',
+    technologies: [
+      { name: 'Git', kind: 'git' },
+      { name: 'GitHub', kind: 'github' },
+      { name: 'Markdown', kind: 'markdown' },
+    ],
+  },
+];
+
+const technologies = groups.flatMap((group) =>
+  group.technologies.map((technology) => ({
+    ...technology,
+    category: group.id,
+    categoryLabel: group.title,
+    color: group.color,
+  })),
+);
+---
+
+<section id="tecnologias" class="box-border w-full scroll-mt-20 bg-transparent px-6 py-16 text-ink md:px-12 md:py-20" aria-labelledby="tecnologias-title">
+  <div class="mx-auto w-full max-w-4xl">
+    <div class="mb-8 max-w-2xl">
+      <h2 id="tecnologias-title" class="m-0 mb-4 font-melodrame text-[30px] font-bold leading-[1.1] tracking-[-0.03em]">Tecnologías que uso</h2>
+      <p class="m-0 font-outfit text-[14px] leading-[1.6] text-ink-muted">
+        Herramientas que utilizo para convertir ideas en interfaces claras, experiencias interactivas y productos web mantenibles.
+      </p>
+    </div>
+
+    <div class="tech-filters" role="group" aria-label="Filtrar tecnologías">
+      <button class="tech-filter is-active" type="button" data-tech-filter="all" aria-pressed="true" style="--filter-color: #73777F">
+        Todos
+        <span>{technologies.length}</span>
+      </button>
+      {groups.map((group) => (
+        <button class="tech-filter" type="button" data-tech-filter={group.id} aria-pressed="false" style={`--filter-color: ${group.color}`}>
+          {group.title}
+          <span>{group.technologies.length}</span>
+        </button>
+      ))}
+    </div>
+
+    <ul class="tech-cloud" aria-label="Tecnologías que utilizo">
+      {technologies.map((technology) => (
+        <li class="tech-item" tabindex="0" data-tech-category={technology.category} style={`--category-color: ${technology.color}`} aria-label={`${technology.name}, categoría ${technology.categoryLabel}`}>
+          <span class="tech-square">
+            <TechLogo kind={technology.kind} label={technology.name} />
+          </span>
+          <span class="tech-tooltip" role="tooltip">{technology.name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tech-filter]'));
+  const technologies = Array.from(document.querySelectorAll<HTMLElement>('[data-tech-category]'));
+
+  filters.forEach((filter) => {
+    filter.addEventListener('click', () => {
+      const category = filter.dataset.techFilter ?? 'all';
+
+      filters.forEach((button) => {
+        const isActive = button === filter;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+
+      technologies.forEach((technology) => {
+        technology.hidden = category !== 'all' && technology.dataset.techCategory !== category;
+      });
+    });
+  });
+</script>
+
+<style>
+  .tech-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .tech-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid color-mix(in srgb, var(--filter-color) 38%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--filter-color) 5%, transparent);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    font-family: 'Hanken Grotesk Variable', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 8px 10px;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .tech-filter span {
+    color: var(--filter-color);
+    font-family: 'JetBrains Mono Variable', monospace;
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .tech-filter:hover,
+  .tech-filter:focus-visible,
+  .tech-filter.is-active {
+    border-color: var(--filter-color);
+    background: color-mix(in srgb, var(--filter-color) 14%, var(--color-surface));
+    color: var(--color-ink);
+  }
+
+  .tech-filter:active { transform: translateY(1px); }
+  .tech-filter:focus-visible { outline: 2px solid var(--color-coral-ink); outline-offset: 2px; }
+
+  .tech-cloud {
+    display: grid;
+    max-width: 780px;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 20px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tech-item {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    min-height: 68px;
+    place-items: center;
+    cursor: default;
+    outline: none;
+  }
+
+  .tech-item[hidden] { display: none; }
+
+  .tech-square {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    border: 1.5px solid color-mix(in srgb, var(--category-color) 76%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--category-color) 10%, var(--color-surface));
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--category-color) 9%, transparent);
+    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .tech-item:hover .tech-square,
+  .tech-item:focus-visible .tech-square {
+    transform: translateY(-3px) scale(1.04);
+    border-color: var(--category-color);
+    background: color-mix(in srgb, var(--category-color) 17%, var(--color-surface));
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--category-color) 20%, transparent);
+  }
+
+  .tech-tooltip {
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 50%;
+    z-index: 3;
+    max-width: 130px;
+    padding: 5px 8px;
+    border: 1px solid color-mix(in srgb, var(--category-color) 48%, transparent);
+    border-radius: 6px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: 'Hanken Grotesk Variable', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+    transform: translate(-50%, -4px);
+    transition: opacity 150ms ease, transform 150ms ease;
+    white-space: nowrap;
+  }
+
+  .tech-item:hover .tech-tooltip,
+  .tech-item:focus-visible .tech-tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .tech-item:focus-visible .tech-square {
+    outline: 2px solid var(--color-coral-ink);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 520px) {
+    .tech-filters { gap: 7px; }
+    .tech-filter { font-size: 11px; padding: 7px 9px; }
+    .tech-cloud { grid-template-columns: repeat(4, minmax(56px, 1fr)); gap: 18px 8px; }
+    .tech-square { width: 58px; height: 58px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tech-filter,
+    .tech-square,
+    .tech-tooltip { transition: none; }
+  }
+</style>

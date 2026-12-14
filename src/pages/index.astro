@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import IntroTerminal from '../components/react/IntroTerminal';
+import IntroTerminal from '../components/astro/IntroTerminal.astro';
 import ClickSpark from '../components/react/ClickSpark';
-import FlowerTrail from '../components/react/FlowerTrail';
-import Dock from '../components/react/Dock';
+import FlowerTrail from '../components/astro/FlowerTrail.astro';
+import NavigationDock from '../components/astro/NavigationDock.astro';
 import Inicio from './inicio.astro';
 import Experience from './experience.astro';
 import Proyectos from './proyectos.astro';
+import Tecnologias from './tecnologias.astro';
 import About from './about.astro';
 import Contacto from './contacto.astro';
 import Footer from './footer.astro';
@@ -15,20 +16,48 @@ import Footer from './footer.astro';
 <Layout>
 	<script is:inline>
 		(() => {
-			document.documentElement.classList.add('terminal-intro-active');
-			// Fail open if the React bundle cannot hydrate.
-			const fallback = setTimeout(() => document.documentElement.classList.remove('terminal-intro-active'), 8000);
-			window.addEventListener('terminal-intro:ready', () => clearTimeout(fallback), { once: true });
+			const root = document.documentElement;
+			const exitDuration = 250;
+			let closed = false;
+			let closeTimer;
+
+			root.classList.add('terminal-intro-active');
+
+			const closeIntro = () => {
+				if (closed) return;
+				closed = true;
+				const intro = document.getElementById('terminal-intro');
+				intro?.classList.add('is-leaving');
+				root.classList.add('terminal-intro-revealing');
+				window.setTimeout(() => {
+					root.classList.remove('terminal-intro-active', 'terminal-intro-revealing');
+					intro?.classList.remove('is-leaving');
+				window.dispatchEvent(new Event('portfolio:revealed'));
+				}, exitDuration);
+			};
+
+			closeTimer = window.setTimeout(closeIntro, 5000);
+			document.addEventListener('click', (event) => {
+				if (event.target instanceof Element && event.target.closest('#terminal-intro button')) closeIntro();
+			}, true);
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape') closeIntro();
+			}, true);
+			window.addEventListener('pagehide', () => {
+				window.clearTimeout(closeTimer);
+				root.classList.remove('terminal-intro-active', 'terminal-intro-revealing');
+			}, { once: true });
 		})();
 	</script>
-	<IntroTerminal client:load />
-	<FlowerTrail client:load />
-	<ClickSpark client:load sparkSize={8} sparkRadius={15} sparkCount={7} duration={900} extraScale={0.9} sparkColor="#FF8562" />
-	<div id="portfolio-content" class="min-h-full min-w-0 pb-24 outline-none" tabindex={-1}>
-	<Dock client:load />
+	<IntroTerminal />
+	<FlowerTrail />
+	<ClickSpark client:load sparkSize={8} sparkRadius={15} sparkCount={7} duration={900} extraScale={0.9} sparkColor="var(--color-coral)" />
+	<div id="portfolio-content" class="paper-grid min-h-full min-w-0 outline-none" tabindex={-1}>
+	<NavigationDock />
 	<main class="min-w-0">
 		<Inicio />
 		<Proyectos />
+		<Tecnologias />
 		<Experience />
 		<About />
 		<Contacto />
