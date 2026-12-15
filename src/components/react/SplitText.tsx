@@ -388,8 +388,6 @@ export default function SplitText({
       setReady(true);
       if (revealed) queue();
 
-      const refreshAfterIntro = () => ScrollTrigger.refresh();
-      window.addEventListener('portfolio:revealed', refreshAfterIntro);
       element.addEventListener('pointerenter', onEnter);
       element.addEventListener('pointermove', onMove);
       element.addEventListener('pointerleave', onLeave);
@@ -399,7 +397,6 @@ export default function SplitText({
         cancelAnimationFrame(raf);
         queued?.kill();
         busy?.kill();
-        window.removeEventListener('portfolio:revealed', refreshAfterIntro);
         element.removeEventListener('pointerenter', onEnter);
         element.removeEventListener('pointermove', onMove);
         element.removeEventListener('pointerleave', onLeave);

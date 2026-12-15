@@ -1,5 +1,6 @@
 ---
 import solSecurityLogo from '../assets/images/LogoSolSecurity.jpg';
+import unsLogo from '../assets/images/logo_uns.png';
 
 const tagStyles: Record<string, string> = {
   Frontend: 'experience-badge experience-badge-frontend',
@@ -9,12 +10,28 @@ const tagStyles: Record<string, string> = {
 
 const experiences = [
   {
-    title: 'Desarrolladora Web y Desktop',
+    title: 'Analista de Sistemas',
     subtitle: 'Sol Security',
-    period: 'Diciembre 2025 - Presente',
-    description: 'Diseño y construyo interfaces web cuidando tanto la experiencia de quien las usa como la calidad del código que las sostiene.',
+    period: 'Diciembre 2025 – Actualidad',
+    location: 'Chimbote, Perú',
+    description: 'Brindo soporte a incidencias de sistemas y software, optimizo consultas, procedimientos y reportes, e implemento mejoras en sistemas web y de escritorio.',
+    details: [],
     logo: solSecurityLogo,
-    tags: ['Frontend', 'Backend', 'UI'],
+    logoAlt: 'Logo de Sol Security',
+    logoLabel: '',
+    tags: ['.NET', 'PHP', 'Laravel', 'Tailwind CSS', 'JavaScript', 'Visual Basic','SQL','Stores Procedures'],
+  },
+  {
+    title: 'Practicante Preprofesional',
+    subtitle: 'Defensoría Universitaria – Universidad Nacional del Santa',
+    period: 'Mayo 2024 – Noviembre 2024',
+    location: 'Nvo. Chimbote, Perú',
+    description: 'Diseñé y programé la Mesa de Partes Virtual para la Defensoría Universitaria, integrándola en SIIGAA con Java EE (JSF), PrimeFaces y SQL. También colaboré en su despliegue y puesta en funcionamiento para digitalizar trámites y quejas.',
+    details: [],
+    logo: unsLogo,
+    logoAlt: 'Logo de la Universidad Nacional del Santa',
+    logoLabel: '',
+    tags: ['Java EE', 'PrimeFaces', 'SQL'],
   },
 ];
 ---
@@ -29,33 +46,41 @@ const experiences = [
       Mi Experiencia
     </h2>
 
-    <div class="relative font-outfit tracking-normal">
+    <div class="relative mx-auto max-w-3xl font-outfit tracking-normal">
       {experiences.map((experience, index) => (
-        <details class="group relative py-4 first:pt-0 last:pb-0" open={index === 0}>
-          <summary class="flex cursor-pointer list-none items-start gap-3 rounded-sm py-1 text-left marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-ink sm:gap-4">
-            <span class="mt-1 flex size-8 shrink-0 overflow-hidden rounded-full border-2 border-solid border-sky bg-paper">
-              <img src={experience.logo.src} alt="Logo de Sol Security" width={experience.logo.width} height={experience.logo.height} class="block size-full object-cover" />
-            </span>
-
-            <span class="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-start md:justify-between md:gap-6">
-              <span class="min-w-0">
-                <span class="flex items-center gap-2 text-[17px] font-semibold leading-[1.5] text-ink group-hover:text-coral-ink">
-                  {experience.title}
-                  <svg class="size-4 shrink-0 text-coral-ink group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                </span>
-                <span class="block text-[14px] font-normal leading-[1.6] text-ink-muted">{experience.subtitle}</span>
-              </span>
-              <span class="shrink-0 text-[14px] leading-[1.6] text-ink-muted md:text-right">{experience.period}</span>
-            </span>
-          </summary>
-
-          <div class="mt-2 ml-11 sm:ml-12">
-            <p class="m-0 max-w-xl text-[14px] font-normal leading-[1.6] text-ink-muted"><span class="mr-1 text-coral-ink" aria-hidden="true">↳</span>{experience.description}</p>
-            {experience.tags.length > 0 && <ul class="m-0 mt-3 flex list-none flex-wrap gap-2 p-0 font-outfit text-[11px] font-normal" aria-label="Áreas de desarrollo">
-              {experience.tags.map((tag) => <li class:list={['rounded-full px-2.5 py-1 leading-none', tagStyles[tag] ?? 'experience-badge experience-badge-default']}>{tag}</li>)}
-            </ul>}
+        <article class="relative grid grid-cols-[16px_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0">
+          <div class="relative flex justify-center">
+            {index < experiences.length - 1 && <span class="pointer-events-none absolute -bottom-[3.125rem] left-1/2 top-[0.625rem] w-px -translate-x-1/2 bg-sky" aria-hidden="true"></span>}
+            <span class="relative z-10 mt-1 size-3 shrink-0 rounded-full border-2 border-paper bg-sky" aria-hidden="true"></span>
           </div>
-        </details>
+
+          <div class="grid min-w-0 grid-cols-[40px_minmax(0,1fr)] gap-x-3 text-left sm:gap-x-4">
+            <span class="mt-1 flex size-10 shrink-0 overflow-hidden rounded-full border-2 border-solid border-sky bg-paper">
+              {experience.logo ? (
+                <img src={experience.logo.src} alt={experience.logoAlt} width={experience.logo.width} height={experience.logo.height} class="block size-full object-cover" />
+              ) : (
+                <span class="grid size-full place-items-center font-mono text-[10px] font-medium text-ink-muted" aria-label={experience.logoAlt}>{experience.logoLabel}</span>
+              )}
+            </span>
+
+            <span class="flex min-w-0 flex-col gap-0">
+              <span class="flex flex-wrap items-center gap-x-2 text-[13px] font-normal leading-[1.35] text-ink-muted">
+                <span>{experience.period}</span>
+                {experience.location && <span>· {experience.location}</span>}
+              </span>
+              <span class="text-[17px] font-semibold leading-[1.35] text-ink">{experience.subtitle}</span>
+              <span class="text-[15.5px] font-semibold leading-[1.45] text-ink-muted">{experience.title}</span>
+            </span>
+
+            <div class="col-start-2 mt-2">
+              <p class="m-0 max-w-xl text-[14px] font-normal leading-[1.45] text-ink-muted">{experience.description}</p>
+              {experience.details?.map((detail) => <p class="m-0 mt-1 max-w-xl text-[14px] font-normal leading-[1.45] text-ink-muted">{detail}</p>)}
+              {experience.tags.length > 0 && <ul class="m-0 mt-2 flex list-none flex-wrap gap-2 p-0 font-outfit text-[11px] font-normal" aria-label="Áreas de desarrollo">
+                {experience.tags.map((tag) => <li class:list={['rounded-full px-2.5 py-1 leading-none', tagStyles[tag] ?? 'experience-badge experience-badge-default']}>{tag}</li>)}
+              </ul>}
+            </div>
+          </div>
+        </article>
       ))}
     </div>
   </div>
